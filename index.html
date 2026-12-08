@@ -178,7 +178,7 @@ body.ready .tableau{animation:tableauIn 2s 1.5s cubic-bezier(.2,.7,.2,1) forward
   border:1px solid rgba(230,200,135,.16);
 }
 .keepsake:hover{transform:rotate(0deg) translateY(-5px);box-shadow:0 34px 74px rgba(0,0,0,.8),0 0 60px rgba(255,186,100,.2),inset 0 0 0 1px rgba(255,240,200,.08)}
-.keepsake img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;filter:saturate(.96) contrast(1.02) brightness(.97)}
+.keepsake img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:75% 50%;filter:saturate(.96) contrast(1.02) brightness(.97)}
 .keepsake figcaption{
   font-family:var(--serif);font-size:8.5px;letter-spacing:.24em;text-indent:.24em;
   color:#b09a72;text-align:center;padding:7px 0 8px;
@@ -325,7 +325,7 @@ body.ready .tableau{animation:tableauIn 2s 1.5s cubic-bezier(.2,.7,.2,1) forward
 .lb-nav.next{right:clamp(8px,2vw,30px)}
 .lb-count{position:absolute;bottom:clamp(12px,2.4vh,26px);left:50%;transform:translateX(-50%);font-family:var(--serif);font-size:9px;letter-spacing:.4em;color:#7c7264}
 
-/* ---------- 第 33 帧 · 信 ---------- */
+/* ---------- 第 34 帧 · 信 ---------- */
 .letterbox{display:grid;place-items:center;padding:clamp(16px,4vh,54px)}
 .letter-card{
   position:relative;
@@ -490,7 +490,7 @@ body.shot .tableau{transform:translateX(-50%) scale(var(--ts,1))}
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.5" y="2.5" width="5.2" height="5.2" stroke="currentColor" stroke-width="1.2"/><rect x="9.3" y="2.5" width="5.2" height="5.2" stroke="currentColor" stroke-width="1.2"/><rect x="1.5" y="10.3" width="5.2" height="3.2" stroke="currentColor" stroke-width="1.2"/><rect x="9.3" y="10.3" width="5.2" height="3.2" stroke="currentColor" stroke-width="1.2"/></svg>
       <span>照片墙</span>
     </button>
-    <button class="pill" id="letterBtn" type="button" aria-label="打开第33帧的一封信">
+    <button class="pill" id="letterBtn" type="button" aria-label="打开第34帧的一封信">
       <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="1.6" y="3.2" width="12.8" height="9.6" rx="1" stroke="currentColor" stroke-width="1.2"/><path d="M2 4l6 4.6L14 4" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>一封信</span>
     </button>
@@ -538,14 +538,14 @@ body.shot .tableau{transform:translateX(-50%) scale(var(--ts,1))}
   <div class="lb-count" id="lbCount"></div>
 </div>
 
-<!-- 第 33 帧 · 一封信 -->
-<div class="overlay letterbox" id="letter" role="dialog" aria-modal="true" aria-label="第33帧的一封信">
+<!-- 第 34 帧 · 一封信 -->
+<div class="overlay letterbox" id="letter" role="dialog" aria-modal="true" aria-label="第34帧的一封信">
   <button class="lb-close" id="letterClose" type="button" aria-label="关闭">
     <svg width="16" height="16" viewBox="0 0 15 15" fill="none" aria-hidden="true"><path d="M3 3l9 9M12 3l-9 9" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
   </button>
   <div class="letter-card">
     <div class="letter-mark" aria-hidden="true">✦</div>
-    <p class="letter-eyebrow">THE 33RD FRAME</p>
+    <p class="letter-eyebrow">THE 34TH FRAME</p>
     <h2 class="letter-title" id="letterTitle">写给你的一封信</h2>
     <div class="letter-rule" aria-hidden="true"></div>
     <p class="letter-body" id="letterBody"></p>
@@ -580,12 +580,12 @@ const CONFIG = {
   subtitle: '把我们的每一帧，都挂在这棵树上',
   year: '2026',
   // 底部那张大照片（合照）
-  hero: '微信图片_20261206124612_303_3.jpg',
+  hero: '4cb7edffd2ce245755b85012f1437846.jpg',
   // 背景音乐：放一个普通 MP3 到文件夹，改成文件名；留空则用八音盒
   music: '最好的我.mp3',
   // 署名，改成你自己的称呼
   from: '爱你的小瑞牛',
-  // 第 33 帧：一封写给她的信（想改就改，保留这段反引号）
+  // 第 34 帧：一封写给她的信（想改就改，保留这段反引号）
   letterTitle: '写给你的一封信',
   letter: `亲爱的你：
 
@@ -634,7 +634,8 @@ const PHOTOS = [
   '微信图片_20261206124338_302_3.jpg',
   '微信图片_20261206124612_304_3.jpg',
   '微信图片_20261206124613_305_3.jpg',
-  '微信图片_20261206124613_306_3.jpg'
+  '微信图片_20261206124613_306_3.jpg',
+  '036d69751145ca87a181313dcc9d8c44.jpg'
 ];
 const ALL_PHOTOS = [CONFIG.hero].concat(PHOTOS.filter(p=>p!==CONFIG.hero));
 
@@ -2078,12 +2079,12 @@ function buildGallery(){
     galleryGrid.appendChild(b);
   });
 
-  // 第 33 帧：一封信
+  // 第 34 帧：一封信
   const lt=document.createElement('button');
   lt.className='tile tile-letter';
   lt.type='button';
-  lt.setAttribute('aria-label','打开第 33 帧：一封信');
-  lt.innerHTML='<span class="lt-star" aria-hidden="true">✦</span><span class="lt-title">第 33 帧</span><span class="lt-sub">写给你</span>';
+  lt.setAttribute('aria-label','打开第 34 帧：一封信');
+  lt.innerHTML='<span class="lt-star" aria-hidden="true">✦</span><span class="lt-title">第 34 帧</span><span class="lt-sub">写给你</span>';
   lt.addEventListener('click',openLetter);
   galleryGrid.appendChild(lt);
 

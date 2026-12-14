@@ -580,7 +580,7 @@ const CONFIG = {
   subtitle: '把我们的每一帧，都挂在这棵树上',
   year: '2026',
   // 底部那张大照片（合照）
-  hero: '4cb7edffd2ce245755b85012f1437846.jpg',
+  hero: '大树下.jpg',
   // 背景音乐：放一个普通 MP3 到文件夹，改成文件名；留空则用八音盒
   music: '羽肿 - Windy Hill.mp3',
   // 署名，改成你自己的称呼
@@ -700,7 +700,9 @@ const PHOTOS = [
   '微信图片_20261214163039_403_3.jpg',
   '微信图片_20261214163040_404_3.jpg',
   '微信图片_20261214163041_405_3.jpg',
-  '微信图片_20261214163043_406_3.jpg'
+  '微信图片_20261214163043_406_3.jpg',
+  '树上36.jpg',
+  '4cb7edffd2ce245755b85012f1437846.jpg'
 ];
 const ALL_PHOTOS = [CONFIG.hero].concat(PHOTOS.filter(p=>p!==CONFIG.hero));
 
@@ -2420,6 +2422,12 @@ async function boot(){
     picks=[];
     for(let k=0;k<TREE_MAX;k++) picks.push(Math.round(k*(pool.length-1)/(TREE_MAX-1)));
     picks=[...new Set(picks)];
+    // 这两张一定要出现在树上
+    let tail=picks.length-1;
+    ['树上36.jpg','4cb7edffd2ce245755b85012f1437846.jpg'].forEach((f)=>{
+      const i=pool.indexOf(f);
+      if(i>=0 && picks.indexOf(i)<0) picks[tail--]=i;
+    });
   }
   let loaded=0;
   const total=picks.length;

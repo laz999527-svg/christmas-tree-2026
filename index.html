@@ -545,7 +545,7 @@ body.shot .tableau{transform:translateX(-50%) scale(var(--ts,1))}
   </button>
   <div class="letter-card">
     <div class="letter-mark" aria-hidden="true">✦</div>
-    <p class="letter-eyebrow">THE 34TH FRAME</p>
+    <p class="letter-eyebrow" id="letterEyebrow">THE LAST FRAME</p>
     <h2 class="letter-title" id="letterTitle">写给你的一封信</h2>
     <div class="letter-rule" aria-hidden="true"></div>
     <p class="letter-body" id="letterBody"></p>
@@ -582,7 +582,7 @@ const CONFIG = {
   // 底部那张大照片（合照）
   hero: '4cb7edffd2ce245755b85012f1437846.jpg',
   // 背景音乐：放一个普通 MP3 到文件夹，改成文件名；留空则用八音盒
-  music: '最好的我.mp3',
+  music: '羽肿 - Windy Hill.mp3',
   // 署名，改成你自己的称呼
   from: '爱你的小瑞牛',
   // 第 34 帧：一封写给她的信（想改就改，保留这段反引号）
@@ -635,7 +635,72 @@ const PHOTOS = [
   '微信图片_20261206124612_304_3.jpg',
   '微信图片_20261206124613_305_3.jpg',
   '微信图片_20261206124613_306_3.jpg',
-  '036d69751145ca87a181313dcc9d8c44.jpg'
+  '036d69751145ca87a181313dcc9d8c44.jpg',
+  '微信图片_20261214162923_342_3.jpg',
+  '微信图片_20261214162923_343_3.jpg',
+  '微信图片_20261214162925_344_3.jpg',
+  '微信图片_20261214162926_345_3.jpg',
+  '微信图片_20261214162927_346_3.jpg',
+  '微信图片_20261214162929_347_3.jpg',
+  '微信图片_20261214162930_348_3.jpg',
+  '微信图片_20261214162932_349_3.jpg',
+  '微信图片_20261214162933_350_3.jpg',
+  '微信图片_20261214162934_351_3.jpg',
+  '微信图片_20261214162935_352_3.jpg',
+  '微信图片_20261214162935_353_3.jpg',
+  '微信图片_20261214162937_354_3.jpg',
+  '微信图片_20261214162938_355_3.jpg',
+  '微信图片_20261214162941_356_3.jpg',
+  '微信图片_20261214162942_357_3.jpg',
+  '微信图片_20261214162943_358_3.jpg',
+  '微信图片_20261214162945_359_3.jpg',
+  '微信图片_20261214162946_360_3.jpg',
+  '微信图片_20261214162947_361_3.jpg',
+  '微信图片_20261214162948_362_3.jpg',
+  '微信图片_20261214162949_363_3.jpg',
+  '微信图片_20261214162951_364_3.jpg',
+  '微信图片_20261214162952_365_3.jpg',
+  '微信图片_20261214162953_366_3.jpg',
+  '微信图片_20261214162954_367_3.jpg',
+  '微信图片_20261214162955_368_3.jpg',
+  '微信图片_20261214162958_369_3.jpg',
+  '微信图片_20261214162959_370_3.jpg',
+  '微信图片_20261214163000_371_3.jpg',
+  '微信图片_20261214163001_372_3.jpg',
+  '微信图片_20261214163002_373_3.jpg',
+  '微信图片_20261214163003_374_3.jpg',
+  '微信图片_20261214163004_375_3.jpg',
+  '微信图片_20261214163005_376_3.jpg',
+  '微信图片_20261214163007_377_3.jpg',
+  '微信图片_20261214163008_378_3.jpg',
+  '微信图片_20261214163009_379_3.jpg',
+  '微信图片_20261214163010_380_3.jpg',
+  '微信图片_20261214163011_381_3.jpg',
+  '微信图片_20261214163012_382_3.jpg',
+  '微信图片_20261214163014_383_3.jpg',
+  '微信图片_20261214163015_384_3.jpg',
+  '微信图片_20261214163016_385_3.jpg',
+  '微信图片_20261214163017_386_3.jpg',
+  '微信图片_20261214163018_387_3.jpg',
+  '微信图片_20261214163019_388_3.jpg',
+  '微信图片_20261214163019_389_3.jpg',
+  '微信图片_20261214163021_390_3.jpg',
+  '微信图片_20261214163022_391_3.jpg',
+  '微信图片_20261214163023_392_3.jpg',
+  '微信图片_20261214163026_393_3.jpg',
+  '微信图片_20261214163029_394_3.jpg',
+  '微信图片_20261214163031_395_3.jpg',
+  '微信图片_20261214163032_396_3.jpg',
+  '微信图片_20261214163033_397_3.jpg',
+  '微信图片_20261214163034_398_3.jpg',
+  '微信图片_20261214163035_399_3.jpg',
+  '微信图片_20261214163036_400_3.jpg',
+  '微信图片_20261214163037_401_3.jpg',
+  '微信图片_20261214163038_402_3.jpg',
+  '微信图片_20261214163039_403_3.jpg',
+  '微信图片_20261214163040_404_3.jpg',
+  '微信图片_20261214163041_405_3.jpg',
+  '微信图片_20261214163043_406_3.jpg'
 ];
 const ALL_PHOTOS = [CONFIG.hero].concat(PHOTOS.filter(p=>p!==CONFIG.hero));
 
@@ -2079,12 +2144,13 @@ function buildGallery(){
     galleryGrid.appendChild(b);
   });
 
-  // 第 34 帧：一封信
+  // 最后一帧：一封信
+  const frameNo=ALL_PHOTOS.length+1;
   const lt=document.createElement('button');
   lt.className='tile tile-letter';
   lt.type='button';
-  lt.setAttribute('aria-label','打开第 34 帧：一封信');
-  lt.innerHTML='<span class="lt-star" aria-hidden="true">✦</span><span class="lt-title">第 34 帧</span><span class="lt-sub">写给你</span>';
+  lt.setAttribute('aria-label','打开第 '+frameNo+' 帧：一封信');
+  lt.innerHTML='<span class="lt-star" aria-hidden="true">✦</span><span class="lt-title">第 '+frameNo+' 帧</span><span class="lt-sub">写给你</span>';
   lt.addEventListener('click',openLetter);
   galleryGrid.appendChild(lt);
 
@@ -2309,6 +2375,12 @@ musicBtn.addEventListener('click',()=>{
 /* ============================================================
    16. 启动
    ============================================================ */
+function ordinal(n){
+  const m=n%100;
+  if(m>=11&&m<=13) return n+'TH';
+  return n+({1:'ST',2:'ND',3:'RD'}[n%10]||'TH');
+}
+
 function applyConfig(){
   heroImg.src=CONFIG.hero;
   const toEl=document.querySelector('.sub .sub-a em');
@@ -2323,6 +2395,13 @@ function applyConfig(){
   if(lb) lb.textContent=(CONFIG.letter||'').trim().replace(/^亲爱的你/, CONFIG.to);
   const ls=document.getElementById('letterSign');
   if(ls) ls.textContent='—— '+(CONFIG.from||'');
+  const frameNo=ALL_PHOTOS.length+1;
+  const eb=document.getElementById('letterEyebrow');
+  if(eb) eb.textContent='THE '+ordinal(frameNo)+' FRAME';
+  const lbtn=document.getElementById('letterBtn');
+  if(lbtn) lbtn.setAttribute('aria-label','打开第 '+frameNo+' 帧的一封信');
+  const lel=document.getElementById('letter');
+  if(lel) lel.setAttribute('aria-label','第 '+frameNo+' 帧的一封信');
   document.title=CONFIG.headline+' · '+CONFIG.to;
 }
 
@@ -2332,26 +2411,29 @@ async function boot(){
   buildTree();
   resize();
 
-  const total=ALL_PHOTOS.length;
+  // 树上最多挂 TREE_MAX 张：照片多时按顺序均匀挑选，
+  // 其余照片只在「照片墙」和大图里出现，避免把树压塌
+  const pool=ALL_PHOTOS.slice(1); // [0] 是树脚大相框的合照
+  const TREE_MAX=42;
+  let picks=pool.map((_,i)=>i);
+  if(pool.length>TREE_MAX){
+    picks=[];
+    for(let k=0;k<TREE_MAX;k++) picks.push(Math.round(k*(pool.length-1)/(TREE_MAX-1)));
+    picks=[...new Set(picks)];
+  }
   let loaded=0;
-  const imgs=await Promise.all(ALL_PHOTOS.map(async (src)=>{
-    const im=await loadImage(src);
+  const total=picks.length;
+  const items=(await Promise.all(picks.map(async (pi)=>{
+    const im=await loadImage(pool[pi]);
     loaded++;
     if(loadbar) loadbar.style.width=(loaded/total*100).toFixed(1)+'%';
-    return im;
-  }));
-
-  const items=[];
-  imgs.forEach((im,i)=>{
-    if(!im) return;
-    const photoIndex=i;
-    if(i===0) return; // 主角照片放在树脚相框
+    if(!im) return null;
     const aspect=clamp(im.width/im.height,0.72,1.52);
-    items.push({
-      im, photoIndex,
+    return {
+      im, photoIndex: pi+1,
       prepared: preparePhoto(im, aspect)
-    });
-  });
+    };
+  }))).filter(Boolean);
 
 
 
